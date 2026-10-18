@@ -108,8 +108,10 @@ Deno.serve(async (req: Request) => {
   // each guest has their own email now; replies and the copy go to the replier's, else the party's first
   const email = rs.find((g) => g.email)?.email || "";
 
-  // One message per address, so a rejected recipient (e.g. while sending from
-  // onboarding@resend.dev) doesn't block the other.
+  // One message per address (COUPLE_INBOXES = both personal Gmails — not k+a@).
+  // k+a@ is From / Reply-To only; inbound forward fans guest replies to both of us.
+  // Send separately so a rejected recipient doesn't block the other; retry once on
+  // failure so a transient Resend error doesn't leave only one of us notified.
   const { subject, ...body } = coupleEmail(rs);
   const couple: Record<string, Awaited<ReturnType<typeof send>>> = {};
   for (const to of TO) {
@@ -118,9 +120,20 @@ Deno.serve(async (req: Request) => {
       entityRef: `rsvp-couple-${r.id}-${to}`,
     });
   }
-  const anyOk = Object.values(couple).some((c) => c.ok);
+  for (const to of TO) {
+    if (!couple[to].ok) {
+      couple[to] = await send([to], subject, body, {
+        replyTo: email || undefined,
+        entityRef: `rsvp-couple-${r.id}-${to}-retry`,
+      });
+    }
+  }
+  const coupleOk = Object.values(couple).every((c) => c.ok);
+  const anyCoupleOk = Object.values(couple).some((c) => c.ok);
 
-  if (!anyOk) {
+  // Only un-claim when nobody got the couple note (so a later call can retry).
+  // Partial success keeps the claim to avoid duplicate mail to the address that worked.
+  if (!anyCoupleOk) {
     await fetch(`${SUPABASE_URL}/rest/v1/wedding_rsvps?id=in.(${rs.map((g) => g.id).join(",")})`, {
       method: "PATCH",
       headers,
@@ -139,7 +152,7 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  return json({ ok: anyOk, couple, guest }, anyOk ? 200 : 502);
+  return json({ ok: coupleOk, couple, guest }, anyCoupleOk ? 200 : 502);
 });
 
 function json(body: unknown, status = 200): Response {
