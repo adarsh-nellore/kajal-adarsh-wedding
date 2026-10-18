@@ -204,6 +204,7 @@ body.is-dragging #newparty{display:block;}
   <input type="search" id="q" placeholder="Search a name, party number, email or phone" aria-label="Search a name, party number, email or phone" autocomplete="off">
   <select id="reply-filter" aria-label="Filter by reply">
     <option value="">Every reply</option>
+    <option value="replied">Has RSVP'd</option>
     <option value="none">No reply yet</option>
     <option value="yes">Coming</option>
     <option value="nope">Not coming</option>
@@ -438,6 +439,12 @@ body.is-dragging #newparty{display:block;}
     return out;
   }
   function replyOf(g){ var r = replies && replies[g.id]; return r ? (r.attending ? 'yes' : 'nope') : 'none'; }
+  function matchesReplyFilter(g, rf){
+    if(!rf) return true;
+    var s = replyOf(g);
+    if(rf === 'replied') return s === 'yes' || s === 'nope';
+    return s === rf;
+  }
   function partyHasReply(party){
     if(!replies) return false;
     return guests.some(function(g){ return g.party === party && replies[g.id]; });
@@ -698,7 +705,7 @@ body.is-dragging #newparty{display:block;}
         var m = psExport.map[g.party] || [];
         if(!m.some(function(o){ return o.is_plus_one; })) return false;
       }
-      if(rf && replyOf(g) !== rf) return false;
+      if(!matchesReplyFilter(g, rf)) return false;
       if(q){
         var hit = String(g.party) === q || [g.display_name, g.email, g.phone, g.note].some(function(v){ return v && String(v).toLowerCase().indexOf(q) >= 0; });
         if(!hit) return false;
@@ -750,14 +757,14 @@ body.is-dragging #newparty{display:block;}
         return String(g.party) === q || [g.display_name, g.email, g.phone, g.note].some(function(v){ return v && String(v).toLowerCase().indexOf(q) >= 0; });
       });
       var partyPlus = m.some(function(g){ return g.is_plus_one; });
-      var partyReply = !rf || m.some(function(g){ return replyOf(g) === rf; });
+      var partyReply = !rf || m.some(function(g){ return matchesReplyFilter(g, rf); });
       var any = false, n = 0;
       gr.el.querySelectorAll('tr.g').forEach(function(tr){
         var g = byId[tr.dataset.id];
         if(!g){ tr.hidden = true; return; }
         var matchQ = !q || hits.indexOf(g) >= 0;
         var matchContact = !contact || (contact === 'text' ? needsText(g) : noContact(g));
-        var matchReply = !rf || replyOf(g) === rf;
+        var matchReply = matchesReplyFilter(g, rf);
         var show;
         if(contact){
           show = matchQ && matchContact && matchReply && (!only || partyPlus);
