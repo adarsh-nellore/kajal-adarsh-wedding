@@ -1,0 +1,51 @@
+/* Kajal & Adarsh — typography tokens
+   Load fonts separately (see fonts/FONTS.md). This file only defines stacks + scale.
+*/
+
+:root {
+  /* Font stacks (match live site) */
+  --ka-font-display: "Jaini", "EB Garamond", Georgia, serif;
+  --ka-font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --ka-font-std: "latienne-pro", "Cormorant Garamond", "EB Garamond", Georgia, "Times New Roman", serif;
+
+  /* Site aliases */
+  --head: var(--ka-font-display);
+  --body: var(--ka-font-body);
+
+  /* Weights used on site */
+  --ka-weight-regular: 400;
+  --ka-weight-medium: 500;
+
+  /* Type scale (canonical web values) */
+  --ka-fs-display-xl: clamp(54px, 12vw, 148px);
+  --ka-fs-display-l: clamp(64px, 8vw, 120px);
+  --ka-fs-heading: clamp(40px, 5.6vw, 56px);
+  --ka-fs-subhead: clamp(22px, 2.6vw, 27px);
+  --ka-fs-nav: clamp(22px, 2.7vw, 32px);
+  --ka-fs-contact: clamp(26px, 3vw, 36px);
+  --ka-fs-cta: clamp(19px, 1.9vw, 22px);
+  --ka-fs-body: 19px;
+  --ka-fs-body-mobile: 18px;
+  --ka-fs-small: 15px;
+
+  --ka-lh-display-xl: 1.04;
+  --ka-lh-heading: 1.2;
+  --ka-lh-subhead: 1.3;
+  --ka-lh-body: 33px;
+  --ka-tracking-head: 0.01em;
+}
+
+.ka-display {
+  font-family: var(--ka-font-display);
+  font-weight: var(--ka-weight-regular);
+  letter-spacing: var(--ka-tracking-head);
+  color: var(--ka-primary, #CDA45E);
+}
+
+.ka-body {
+  font-family: var(--ka-font-body);
+  font-weight: var(--ka-weight-regular);
+  font-size: var(--ka-fs-body);
+  line-height: var(--ka-lh-body);
+  color: var(--ka-text, #EAE3D6);
+}

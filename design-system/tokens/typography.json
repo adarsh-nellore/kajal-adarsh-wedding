@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "name": "Kajal & Adarsh Typography",
+    "source": "index.html (canonical) + savethedate/styles.css (variant)",
+    "updated": "2026-10-28"
+  },
+  "families": {
+    "display": {
+      "role": "Display / Headings",
+      "primary": "Jaini",
+      "fallback": ["EB Garamond", "Georgia", "serif"],
+      "weights": [400],
+      "source": "Google Fonts",
+      "cssStack": "'Jaini', 'EB Garamond', Georgia, serif",
+      "siteToken": "--head",
+      "notes": "Reserved for big headings (h1/h2), day numbers, contact headers, book CTAs"
+    },
+    "body": {
+      "role": "Body / UI",
+      "primary": "EB Garamond",
+      "fallback": ["Georgia", "Times New Roman", "serif"],
+      "weights": [400, 500],
+      "source": "Google Fonts",
+      "cssStack": "'EB Garamond', Georgia, 'Times New Roman', serif",
+      "siteToken": "--body",
+      "notes": "Body copy, h3, nav, forms. Weight 500 for subheads and emphasis."
+    },
+    "saveTheDatePreferred": {
+      "role": "STD preferred (not web-loaded)",
+      "primary": "Latienne Pro",
+      "fallback": ["Cormorant Garamond", "EB Garamond", "Georgia", "Times New Roman", "serif"],
+      "weights": [400],
+      "source": "Adobe (commercial) — preferred in stack only; page loads Cormorant Garamond from Google",
+      "webLoaded": "Cormorant Garamond (400, 500, italic 400)",
+      "notes": "For print matching the STD look, use Latienne Pro if licensed; otherwise Cormorant Garamond or EB Garamond."
+    }
+  },
+  "scale": {
+    "unit": "px (web clamps shown as min / preferred / max)",
+    "levels": [
+      {
+        "name": "Display XL",
+        "role": "Hero names / h1",
+        "font": "display",
+        "weight": 400,
+        "size": { "min": 54, "fluid": "12vw", "max": 148 },
+        "lineHeight": 1.04,
+        "letterSpacing": "0.01em",
+        "colorRole": "primary"
+      },
+      {
+        "name": "Display L",
+        "role": "Day numerals (.day b)",
+        "font": "display",
+        "weight": 400,
+        "size": { "min": 64, "fluid": "8vw", "max": 120 },
+        "lineHeight": 0.82,
+        "colorRole": "primary"
+      },
+      {
+        "name": "Heading",
+        "role": "Section h2",
+        "font": "display",
+        "weight": 400,
+        "size": { "min": 40, "fluid": "5.6vw", "max": 56 },
+        "lineHeight": 1.2,
+        "colorRole": "primary"
+      },
+      {
+        "name": "Subhead",
+        "role": "h3",
+        "font": "body",
+        "weight": 500,
+        "size": { "min": 22, "fluid": "2.6vw", "max": 27 },
+        "lineHeight": 1.3,
+        "colorRole": "primary"
+      },
+      {
+        "name": "Nav / rail label",
+        "role": "Journey labels",
+        "font": "display",
+        "weight": 400,
+        "size": { "min": 22, "fluid": "2.7vw", "max": 32 },
+        "colorRole": "primary"
+      },
+      {
+        "name": "Contact",
+        "role": "Contact heading",
+        "font": "display",
+        "weight": 400,
+        "size": { "min": 26, "fluid": "3vw", "max": 36 },
+        "lineHeight": 1.1,
+        "colorRole": "primary"
+      },
+      {
+        "name": "CTA",
+        "role": "Book / button label",
+        "font": "display",
+        "weight": 400,
+        "size": { "min": 19, "fluid": "1.9vw", "max": 22 },
+        "lineHeight": 1.2,
+        "colorRole": "primary"
+      },
+      {
+        "name": "Body",
+        "role": "Paragraph / default",
+        "font": "body",
+        "weight": 400,
+        "size": { "desktop": 19, "mobile": 18 },
+        "lineHeight": { "desktop": "33px", "mobile": "30px" },
+        "colorRole": "text"
+      },
+      {
+        "name": "Body emphasis",
+        "role": "Lead / when",
+        "font": "body",
+        "weight": 500,
+        "size": "1.0–1.15em of body",
+        "colorRole": "secondary"
+      },
+      {
+        "name": "Small",
+        "role": "Cue / fine print",
+        "font": "body",
+        "weight": 400,
+        "size": 15,
+        "colorRole": "text"
+      }
+    ],
+    "printSuggestions": {
+      "invitationTitle": "36–60 pt Jaini",
+      "sectionHead": "24–36 pt Jaini",
+      "body": "11–13 pt EB Garamond",
+      "caption": "9–10 pt EB Garamond",
+      "note": "Web uses large display sizes for screen; scale down for print while keeping the same hierarchy and faces."
+    }
+  }
+}

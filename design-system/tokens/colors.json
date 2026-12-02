@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "name": "Kajal & Adarsh Wedding",
+    "source": "Extracted from index.html CSS variables (canonical wedding site)",
+    "updated": "2026-10-28",
+    "note": "Roles map web tokens to print-friendly names. Import hex into Adobe ASE via swatch panels or plugins."
+  },
+  "canonical": {
+    "background": {
+      "role": "Background",
+      "token": "--ground",
+      "name": "Ground",
+      "hex": "#121212",
+      "rgb": [18, 18, 18],
+      "usage": "Dark grounds, panels, full-bleed dark print pieces"
+    },
+    "text": {
+      "role": "Text",
+      "token": "--white",
+      "name": "Cream",
+      "hex": "#EAE3D6",
+      "rgb": [234, 227, 214],
+      "usage": "Primary body text on dark; off-white warmed to sit with gold"
+    },
+    "primary": {
+      "role": "Primary / Accent",
+      "token": "--gold",
+      "name": "Gold",
+      "hex": "#CDA45E",
+      "rgb": [205, 164, 94],
+      "usage": "Headings, links, CTAs, key accents (designed ~9:1 on ground)"
+    },
+    "secondary": {
+      "role": "Secondary",
+      "token": "--camel",
+      "name": "Camel",
+      "hex": "#C49E78",
+      "rgb": [196, 158, 120],
+      "usage": "Supporting emphasis — times, leads, softer callouts"
+    }
+  },
+  "supporting": {
+    "ink-frame": {
+      "role": "Ink (frames / photo mats)",
+      "name": "Ink",
+      "hex": "#1D1B19",
+      "rgb": [29, 27, 25],
+      "usage": "Teaser/frame chrome on site"
+    },
+    "error": {
+      "role": "Alert (web only)",
+      "name": "Error Rose",
+      "hex": "#E59A8A",
+      "rgb": [229, 154, 138],
+      "usage": "Form errors — generally omit from print collateral"
+    },
+    "gold-hover": {
+      "role": "Accent hover (web)",
+      "name": "Gold Light",
+      "hex": "#D8B273",
+      "rgb": [216, 178, 115],
+      "usage": "Optional lighter gold for foil / secondary metallic"
+    }
+  },
+  "variants": {
+    "save-the-date": {
+      "background": { "name": "STD Black", "hex": "#0E0E0E", "rgb": [14, 14, 14] },
+      "text": { "name": "STD Ivory", "hex": "#EFE7D2", "rgb": [239, 231, 210] }
+    },
+    "invite-email-light": {
+      "paper": { "name": "Paper", "hex": "#E9DBC0", "rgb": [233, 219, 192] },
+      "card": { "name": "Card Gold", "hex": "#D4B481", "rgb": [212, 180, 129] },
+      "ink": { "name": "Email Ink", "hex": "#141414", "rgb": [20, 20, 20] },
+      "link-ink": { "name": "Deep Ink", "hex": "#08040A", "rgb": [8, 4, 10] }
+    }
+  },
+  "aseFriendlyHexList": [
+    "#121212",
+    "#EAE3D6",
+    "#CDA45E",
+    "#C49E78",
+    "#1D1B19",
+    "#0E0E0E",
+    "#EFE7D2",
+    "#E9DBC0",
+    "#D4B481",
+    "#141414"
+  ]
+}

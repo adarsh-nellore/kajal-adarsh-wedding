@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kajal & Adarsh — Design System Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/typography.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 48px 24px 80px;
+      background: var(--ka-background);
+      color: var(--ka-text);
+      font-family: var(--ka-font-body);
+      font-size: 19px;
+      line-height: 1.55;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 {
+      font-family: var(--ka-font-display);
+      font-weight: 400;
+      font-size: clamp(40px, 8vw, 64px);
+      line-height: 1.05;
+      color: var(--ka-primary);
+      margin: 0 0 8px;
+      letter-spacing: 0.01em;
+    }
+    .lede { color: var(--ka-secondary); font-weight: 500; margin: 0 0 40px; }
+    h2 {
+      font-family: var(--ka-font-display);
+      font-weight: 400;
+      font-size: 32px;
+      color: var(--ka-primary);
+      margin: 48px 0 16px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+    .swatch {
+      border: 1px solid rgba(205, 164, 94, 0.35);
+      overflow: hidden;
+    }
+    .swatch .chip { height: 88px; }
+    .swatch .meta {
+      padding: 10px 12px 14px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .swatch .meta strong {
+      display: block;
+      font-family: var(--ka-font-display);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ka-primary);
+      margin-bottom: 4px;
+    }
+    .swatch code { font-size: 12px; opacity: 0.85; }
+    .type-row { margin: 0 0 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(205, 164, 94, 0.25); }
+    .type-row .label { font-size: 13px; color: var(--ka-secondary); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .xl { font-family: var(--ka-font-display); font-size: clamp(48px, 10vw, 72px); line-height: 1.04; color: var(--ka-primary); margin: 0; }
+    .h { font-family: var(--ka-font-display); font-size: 40px; line-height: 1.2; color: var(--ka-primary); margin: 0; }
+    .sub { font-family: var(--ka-font-body); font-weight: 500; font-size: 24px; color: var(--ka-primary); margin: 0; }
+    .body { margin: 0; }
+    .note { font-size: 15px; opacity: 0.7; margin-top: 40px; }
+    a { color: var(--ka-primary); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kajal y Adarsh</h1>
+    <p class="lede">Design system preview · CDMX 2027 · for print handoff</p>
+
+    <h2>Color roles</h2>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#121212"></div>
+        <div class="meta"><strong>Background</strong>Ground<br /><code>#121212</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#EAE3D6"></div>
+        <div class="meta"><strong>Text</strong>Cream<br /><code>#EAE3D6</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#CDA45E"></div>
+        <div class="meta"><strong>Primary</strong>Gold<br /><code>#CDA45E</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#C49E78"></div>
+        <div class="meta"><strong>Secondary</strong>Camel<br /><code>#C49E78</code></div>
+      </div>
+    </div>
+
+    <h2>Type scale</h2>
+    <div class="type-row">
+      <p class="label">Display · Jaini 400</p>
+      <p class="xl">Kajal y Adarsh</p>
+    </div>
+    <div class="type-row">
+      <p class="label">Heading · Jaini 400</p>
+      <p class="h">Weekend in CDMX</p>
+    </div>
+    <div class="type-row">
+      <p class="label">Subhead · EB Garamond 500</p>
+      <p class="sub">February 19–21, 2027</p>
+    </div>
+    <div class="type-row">
+      <p class="label">Body · EB Garamond 400</p>
+      <p class="body">We’re getting married in Mexico City, and we can’t wait to celebrate with our favorite people. Body copy sits in cream on ground; soft leads use camel.</p>
+    </div>
+
+    <p class="note">
+      Fonts load from Google Fonts for on-screen proofing only.
+      See <a href="../fonts/FONTS.md">fonts/FONTS.md</a> for downloads and license notes.
+      Token sources: <code>tokens/colors.json</code>, <code>tokens/typography.json</code>.
+    </p>
+  </main>
+</body>
+</html>

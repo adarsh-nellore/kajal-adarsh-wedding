@@ -31,7 +31,6 @@ const OPENING =
   "We're getting married in CDMX, and we can't wait to celebrate with our favorite people!";
 const DETAILS_BEFORE =
   "We've put together everything you need to know about the weekend, including events, hotel block, and dress guidance on our";
-const REPLY_BY = "Please let us know by December 1, 2026.";
 const HOPE = "We hope you can join us!";
 // Quiet CTA: underlined text + password in prose (no filled button / dashed promo box —
 // those read as marketing to Gmail's Promotions classifier).
@@ -107,7 +106,7 @@ function rows(greeting?: string): string {
       `${esc(DETAILS_BEFORE)} ${link(HOME, "wedding website", "#08040a")}.`,
     ) +
     rsvpCta(HOME) +
-    text(`${esc(REPLY_BY)}<br>${esc(HOPE)}`) +
+    text(`${esc(HOPE)}`) +
     signoff() + rule() + inviteQuestions;
 }
 
@@ -141,7 +140,6 @@ export function buildInvitationEmail(opts: InvitationOpts = {}) {
       `RSVP on our site: ${HOME}`,
       `Password: ${PASSWORD}`,
       "",
-      REPLY_BY,
       HOPE,
       "",
       "With love,",

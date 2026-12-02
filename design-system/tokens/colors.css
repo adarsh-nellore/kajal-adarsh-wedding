@@ -1,0 +1,43 @@
+/* Kajal & Adarsh — color tokens (from wedding site)
+   Print: map these hex values into your swatch library.
+   Roles: Background / Text / Primary / Secondary
+*/
+
+:root {
+  /* ——— Canonical (wedding website) ——— */
+  --ka-background: #121212;           /* Ground — Background */
+  --ka-background-rgb: 18, 18, 18;
+
+  --ka-text: #EAE3D6;                 /* Cream — Text */
+  --ka-text-rgb: 234, 227, 214;
+
+  --ka-primary: #CDA45E;              /* Gold — Primary / Accent */
+  --ka-primary-rgb: 205, 164, 94;
+
+  --ka-secondary: #C49E78;            /* Camel — Secondary */
+  --ka-secondary-rgb: 196, 158, 120;
+
+  /* Site aliases (match live CSS variable names) */
+  --ground: var(--ka-background);
+  --white: var(--ka-text);
+  --gold: var(--ka-primary);
+  --camel: var(--ka-secondary);
+  --gold-rgb: var(--ka-primary-rgb);
+  --camel-rgb: var(--ka-secondary-rgb);
+  --white-rgb: var(--ka-text-rgb);
+
+  /* Supporting */
+  --ka-ink: #1D1B19;
+  --ka-error: #E59A8A;
+  --ka-primary-light: #D8B273;
+
+  /* Save-the-date sibling palette */
+  --ka-std-bg: #0E0E0E;
+  --ka-std-fg: #EFE7D2;
+
+  /* Invite email (light print) */
+  --ka-paper: #E9DBC0;
+  --ka-card: #D4B481;
+  --ka-email-ink: #141414;
+  --ka-deep-ink: #08040A;
+}
