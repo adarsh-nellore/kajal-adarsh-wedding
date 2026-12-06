@@ -4,3 +4,8 @@ deploy.log
 supabase/.temp
 .env.local
 .env*.local
+node_modules
+
+# local dev server: real guest data + locally saved travel (never commit)
+scripts/local-dev/.data/
+.tmp/
