@@ -554,9 +554,10 @@ a:focus-visible{outline:none;}
 <footer class="contact"><p class="contact-h">Questions?</p><p>Message <a href="https://wa.me/19492931051" target="_blank" rel="noopener">Kajal</a> or <a href="https://wa.me/14087521100" target="_blank" rel="noopener">Adarsh</a></p></footer>
 
 <script>
-/* Travel: the same lookup as the RSVP (wedding_guest_list, search by name, pick yours), then the party's travel is
-   read and saved through two Supabase functions that take the party number and the picked name
-   (wedding_travel_party, wedding_travel_save; supabase/migrations/20261206100000_wedding_travel.sql).
+/* Travel: the RSVP's name search, but over wedding_travel_guests (only people who are coming; declined guests aren't
+   listed, shown or saved), then the party's travel is read and saved through two Supabase functions that take the
+   party number and the picked name (wedding_travel_party, wedding_travel_save;
+   supabase/migrations/20261206100000_wedding_travel.sql, 20261206164000_wedding_travel_attending_only.sql).
    Opened on localhost, it talks to scripts/local-dev's stand-in instead of the live project. */
 (function(){
   var form = document.querySelector('.travel-form');
@@ -597,7 +598,7 @@ a:focus-visible{outline:none;}
   }
   function load(){
     if(!loading){
-      loading = rpc('wedding_guest_list', {}).then(function(d){
+      loading = rpc('wedding_travel_guests', {}).then(function(d){
         guests = d.guests.map(function(g, i){ g.i = i; g.words = norm(g.name).split(' '); return g; });
         return guests;
       });
